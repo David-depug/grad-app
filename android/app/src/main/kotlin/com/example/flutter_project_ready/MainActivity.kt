@@ -47,8 +47,8 @@ class WarningActivity : Activity() {
         // إعدادات النافذة لجعلها بملء الشاشة ولتظهر فوق كل شيء آخر
         window.addFlags(
             WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or
-            WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD or
-            WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON
+                    WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD or
+                    WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON
         )
         // إعدادات لجعلها بملء الشاشة حقاً
         window.setFlags(
@@ -140,7 +140,7 @@ class MainActivity: FlutterActivity() {
         super.configureFlutterEngine(flutterEngine)
 
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL).setMethodCallHandler {
-            call, result ->
+                call, result ->
             when (call.method) {
                 // 1. التحقق من صلاحية مسؤول الجهاز
                 "isAdminActive" -> {
@@ -200,12 +200,12 @@ class MainActivity: FlutterActivity() {
             val devicePolicyManager = context.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
 
             if (!devicePolicyManager.isAdminActive(componentName)) {
-                 val intent = Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN)
-                 intent.putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, componentName)
-                 intent.putExtra(DevicePolicyManager.EXTRA_ADD_EXPLANATION, "This permission prevents unauthorized uninstallation and tampering.")
-                 context.startActivity(intent)
+                val intent = Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN)
+                intent.putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, componentName)
+                intent.putExtra(DevicePolicyManager.EXTRA_ADD_EXPLANATION, "This permission prevents unauthorized uninstallation and tampering.")
+                context.startActivity(intent)
             } else {
-                 Toast.makeText(context, "مسؤول الجهاز مفعل بالفعل.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, "مسؤول الجهاز مفعل بالفعل.", Toast.LENGTH_SHORT).show()
             }
         } catch (e: Exception) {
             Log.e(TAG, "Failed to request device admin: ${e.message}")
@@ -223,7 +223,7 @@ class MainActivity: FlutterActivity() {
                 Toast.makeText(context, "Cannot open Usage Access settings.", Toast.LENGTH_LONG).show()
             }
         } else {
-             Toast.makeText(context, "Usage Access already granted.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, "Usage Access already granted.", Toast.LENGTH_SHORT).show()
         }
     }
 
